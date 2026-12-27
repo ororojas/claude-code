@@ -15,6 +15,12 @@ Nothing on it loads by default. Pull single items when they're needed.
 
 Keys: `alirezarezvani`, `wshobson`, `ccplugins`, `rohitg00`, `composio`.
 
+`local.tsv` is different: those 551 items (ECC, CLI-Anything, mem0, three Vercel extras) are
+already copied into ororojas/claude-code under `skill-shelf/`. Don't use `pull.sh` for them.
+In a session on that repo, copy the row's path into `.claude/skills/`, `.claude/agents/` or
+`.claude/commands/` (for example `cp -r skill-shelf/skills/tdd-workflow .claude/skills/`).
+Elsewhere, fetch that folder from github.com/ororojas/claude-code at `main`.
+
 ## Find something
 
 Search all five indexes at once. Try two or three phrasings, because the authors describe
