@@ -2,27 +2,30 @@
 
 These open-source skill packs are copied into this repo. Anything under `.claude/skills`,
 `.claude/agents` and `.claude/commands` loads in every Claude Code session on this repo,
-including cloud sessions started from the web or the mobile app.
+including cloud sessions started from the web or the mobile app. So only four skills and
+three commands live there now. The big packs (ECC, CLI-Anything, mem0 and three Vercel
+extras) sit in `skill-shelf/` since 26 Dec 2026, where nothing loads until it's copied back in.
+See `skill-shelf/README.md`.
 
 | Pack | Upstream (commit, date) | License | Where it lives | How to use it |
 | --- | --- | --- | --- | --- |
 | Arena | [Jakeschincariol/arena-skill](https://github.com/Jakeschincariol/arena-skill) `df07b8e`, 2026-09-26 | MIT | `.claude/skills/arena/` | `/arena`, `/arena --quick <task>`, `/arena --agents 32 <task>` |
 | Karpathy guidelines | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) `2c60614`, 2026-04-20 | MIT (declared in its manifest) | `.claude/skills/karpathy-guidelines/` | Claude applies it when writing or reviewing code. `/karpathy-guidelines` loads it on demand |
-| CLI-Anything | [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) `34f5195`, 2026-09-22 | Apache-2.0 | `.claude/skills/cli-anything/`, `.claude/skills/cli-hub-meta-skill/`, 69 `.claude/skills/cli-anything-<app>/` | `/cli-anything <path-or-repo>` builds a CLI. `/cli-anything refine`, `test`, `validate` and `list` do the rest |
-| ECC | [affaan-m/ECC](https://github.com/affaan-m/ECC) `b38be6a`, 2026-10-29 (v2.2.3) | MIT | 314 skills in `.claude/skills/`, 71 agents in `.claude/agents/`, 86 commands in `.claude/commands/`, support files in `.claude/ecc/` | `/ecc-guide` gives a tour. `/tdd-workflow`, `/verification-loop` and `/e2e-testing` are good starting points |
+| CLI-Anything | [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) `34f5195`, 2026-09-22 | Apache-2.0 | `skill-shelf/skills/cli-anything/`, `skill-shelf/skills/cli-hub-meta-skill/`, 69 `skill-shelf/skills/cli-anything-<app>/` | `/cli-anything <path-or-repo>` builds a CLI. `/cli-anything refine`, `test`, `validate` and `list` do the rest |
+| ECC | [affaan-m/ECC](https://github.com/affaan-m/ECC) `b38be6a`, 2026-10-29 (v2.2.3) | MIT | 314 skills in `skill-shelf/skills/`, 71 agents in `skill-shelf/agents/`, 86 commands in `skill-shelf/commands/`, support files still in `.claude/ecc/` (not loaded) | `/ecc-guide` gives a tour. `/tdd-workflow`, `/verification-loop` and `/e2e-testing` are good starting points |
 | Graphify | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) `32e5efe`, 2026-11-01 (v0.9.100) | Apache-2.0, with an MIT notice for earlier contributions | `.claude/skills/graphify/` | `/graphify alevel-tracker` maps a folder into a knowledge graph. The first run installs its Python package |
 | Cloudflare security audit | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) `c1c8a8c`, 2026-09-14 | MIT | `plugins/oro-skills/skills/security-audit/` | Claude uses it for security questions. The full six-phase audit runs only when you ask for one |
 | Watch | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) `03ceb42`, 2026-09-25 | MIT | `plugins/oro-skills/skills/watch/` | `/watch <url>` |
 | Vercel agent skills | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) `1a2c79d`, 2026-10-27 | MIT (declared in its README and skill frontmatter) | 9 folders. Five in `plugins/oro-skills/skills/` (`vercel-react-best-practices`, `vercel-composition-patterns`, `deploy-to-vercel`, `vercel-optimize`, `web-design-guidelines`), the rest in `.claude/skills/`: `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `writing-guidelines`, `deploy-to-vercel`, `vercel-cli-with-tokens`, `vercel-optimize` | Claude applies the React ones when writing React or Next.js. `/deploy-to-vercel`, `/vercel-optimize` and `/web-design-guidelines` run on request |
 | Find Skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) `92a9a34`, 2026-10-29 | MIT | `plugins/oro-skills/skills/find-skills/` | Ask "is there a skill for X?" It searches skills.sh with `npx skills find` |
-| mem0 skills | [mem0ai/mem0](https://github.com/mem0ai/mem0) `753496c`, 2026-10-30 | Apache-2.0 | 6 folders in `.claude/skills/`: `mem0`, `mem0-cli`, `mem0-integrate`, `mem0-oss-to-platform`, `mem0-test-integration`, `mem0-vercel-ai-sdk` | For building long-term memory into apps such as Jarvis. `/mem0-integrate` adds mem0 to a repo |
+| mem0 skills | [mem0ai/mem0](https://github.com/mem0ai/mem0) `753496c`, 2026-10-30 | Apache-2.0 | 6 folders in `skill-shelf/skills/`: `mem0`, `mem0-cli`, `mem0-integrate`, `mem0-oss-to-platform`, `mem0-test-integration`, `mem0-vercel-ai-sdk` | For building long-term memory into apps such as Jarvis. `/mem0-integrate` adds mem0 to a repo |
 | Shelf | Five big collections, listed under [The shelf](#the-shelf) | Per collection | `plugins/oro-skills/skills/shelf/` (index, `pull.sh` and the skill) | `/shelf <what you need>` finds an item and pulls it in |
 
 Arena runs a tournament of sub-agents, and that gets expensive. The default of 100 agents
 makes 595 sub-agent calls. `--quick` uses 16 agents and makes 91 calls.
 
 Exact lists of the paths each big pack added are in `.claude/ecc/installed-paths.txt` and
-`.claude/skills/cli-anything/installed-paths.txt`.
+`skill-shelf/skills/cli-anything/installed-paths.txt`. Both list the paths as they were before the move to `skill-shelf/`.
 
 ## The everywhere set
 
@@ -172,33 +175,16 @@ So they're indexed instead of copied:
 
 ## Context cost and `.claude/settings.json`
 
-Claude Code puts a list of skill names and descriptions into context on every turn so Claude
-knows what it can use. The list has a size cap, and past the cap descriptions get dropped,
-starting with the skills used least. Adding about 480 entries at full length would have
-pushed the list to roughly four times the cap, and most skills, including the ones synced
-from your claude.ai account, would have lost their descriptions.
+Claude Code lists every loaded skill, agent and command in context on every turn. Until
+26 Dec 2026 this repo loaded about 480 of them and hid most descriptions with 429 `"name-only"`
+overrides, which still cost roughly 11,000 tokens a turn (7,000 for skills, 4,000 for ECC's
+agents). Moving the packs to `skill-shelf/` removed that cost, so the overrides went too.
 
-`.claude/settings.json` keeps the list manageable:
+`.claude/settings.json` now keeps one override: `graphify` stays `"name-only"`, because its
+description tells Claude to use it for any question about a codebase. `/graphify` works as normal.
 
-- `skillOverrides` sets 429 entries to `"name-only"`. These are the rest of ECC's skills, ECC's
-  commands, the 69 per-app CLI-Anything skills, `graphify`, five of the mem0 skills, and
-  `vercel-cli-with-tokens`, `vercel-react-native-skills`, `vercel-react-view-transitions` and
-  `writing-guidelines`. Claude still sees every name and can use any of them, and `/name` works
-  as usual.
-- These keep full descriptions: `arena`, `karpathy-guidelines`, `cli-anything`,
-  `cli-hub-meta-skill`, and the 50 skills in ECC's own "minimal" profile (its 52 workflow
-  skills minus `configure-ecc` and `skill-host-compat`).
-- `skillListingBudgetFraction` is 0.08, which leaves room for the whole list without
-  truncation. The entries added here come to about 27,000 characters, roughly 7,000 tokens
-  per turn, on top of the skills you already had. ECC's 71 agents add about 4,000 tokens to
-  the agent list.
-- The 17 skills added on the afternoon of 2 Nov (Vercel, Find Skills, mem0 and `shelf`) add
-  about 3,400 characters, roughly 850 tokens per turn. Eight keep full descriptions: `shelf`,
-  `find-skills`, `mem0`, `vercel-react-best-practices`, `vercel-composition-patterns`,
-  `web-design-guidelines`, `deploy-to-vercel` and `vercel-optimize`.
-
-To give a skill its description back, change its value to `"on"` or delete its line. To hide
-one from Claude but keep `/name`, use `"user-invocable-only"`. `"off"` hides it from both.
+To give a skill its description back, delete its line. To hide one from Claude but keep `/name`,
+use `"user-invocable-only"`. `"off"` hides it from both.
 
 ## Things to know
 
